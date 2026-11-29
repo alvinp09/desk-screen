@@ -112,3 +112,27 @@ blockquote { font-family: Georgia, "Droid Serif", serif; font-size: 14px; line-h
   font-family: "Droid Sans Mono", monospace; font-size: 10px; color: #3c4c57; padding-top: 3px;
   white-space: nowrap; overflow: hidden;
 }
+
+/* ---- screensaver */
+.saver {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1000; background: #000;
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+}
+.sv { text-align: center; -webkit-transition: -webkit-transform 2s; transition: transform 2s; }
+.sv-clock { font-family: "Droid Sans Mono", monospace; font-size: 150px; line-height: 1; color: #e8f4f8; font-weight: 300; }
+#svAmpm { font-size: 36px; color: #3fd0e0; margin-left: 10px; }
+.sv-date { font-size: 24px; color: #8fa3b0; margin: 6px 0 26px; }
+.sv-wx {
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+}
+.sv-icon { font-size: 60px; margin-right: 14px; }
+.sv-temp { font-size: 72px; color: #e8f4f8; line-height: 1; }
+.sv-deg { font-size: 36px; color: #6b7f8c; -webkit-align-self: flex-start; align-self: flex-start; margin-right: 18px; }
+.sv-desc { text-align: left; font-size: 22px; color: #e8f4f8; }
+.sv-desc .sub { font-size: 16px; margin-top: 4px; }
+.sv-alert { margin-top: 18px; color: #ff9a9a; font-size: 18px; }
+.sv-loc { margin-top: 16px; font-size: 14px; color: #3c4c57; }

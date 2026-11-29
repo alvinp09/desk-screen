@@ -57,6 +57,21 @@
 
 <footer class="foot" id="status"></footer>
 
+<!-- Screensaver: shown after IDLE_MS without a touch; tap to dismiss. -->
+<div id="saver" class="saver hidden">
+  <div class="sv" id="sv">
+    <div class="sv-clock"><span id="svTime">--:--</span><span id="svAmpm"></span></div>
+    <div class="sv-date" id="svDate"></div>
+    <div class="sv-wx">
+      <span class="sv-icon" id="svIcon"></span>
+      <span class="sv-temp" id="svTemp">--</span><span class="sv-deg">&deg;</span>
+      <div class="sv-desc"><div id="svDesc"></div><div class="sub" id="svHL"></div></div>
+    </div>
+    <div class="sv-alert hidden" id="svAlert"></div>
+    <div class="sv-loc" id="svLoc"></div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>

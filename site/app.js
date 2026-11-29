@@ -8,6 +8,8 @@
   var RADAR_ZOOM = 7;
   var NEWS_PER_PAGE = 7;
   var NEWS_PAGE_MS = 20 * 1000;
+  // screensaver after this long without a touch; override with ?idle=<minutes> in the address
+  var IDLE_MS = (parseFloat((/[?&]idle=([\d.]+)/.exec(location.search) || [])[1]) || 10) * MIN;
 
   var state = { lat: null, lon: null, name: null, source: null, newsPage: 0, news: [], frames: [], frame: 0 };
   var errors = {};
@@ -93,6 +95,29 @@
     $("time").innerHTML = hour12(d.getHours()) + ":" + pad(d.getMinutes());
     $("ampm").innerHTML = d.getHours() < 12 ? "AM" : "PM";
     $("date").innerHTML = DAYS_LONG[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+    $("svTime").innerHTML = $("time").innerHTML;
+    $("svAmpm").innerHTML = $("ampm").innerHTML;
+    $("svDate").innerHTML = $("date").innerHTML;
+  }
+
+  // -------------------------------------------------------- screensaver
+  var idleTimer = null;
+  function showSaver() {
+    $("saver").className = "saver";
+    drift();
+  }
+  function wake() {
+    // the tap that dismisses the saver shouldn't also press whatever is under it
+    if ($("saver").className === "saver") { state.wokeAt = Date.now(); }
+    $("saver").className = "saver hidden";
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(showSaver, IDLE_MS);
+  }
+  // nudge the saver around a little each minute so nothing sits in one spot
+  function drift() {
+    var x = Math.round((Math.random() - 0.5) * 120), y = Math.round((Math.random() - 0.5) * 80);
+    var t = "translate(" + x + "px," + y + "px)";
+    $("sv").style.webkitTransform = t; $("sv").style.transform = t;
   }
 
   // ----------------------------------------------------------- location
@@ -110,6 +135,7 @@
     state.name = name;
     var src = { manual: "SET", gps: "GPS", ip: "IP" }[state.source] || "LOC";
     $("loc").innerHTML = '<span class="tag">' + src + '</span> ' + esc(name || (state.lat + ", " + state.lon));
+    $("svLoc").innerHTML = esc(name || "");
   }
   function reverseName() {
     getJSON("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en&latitude=" + state.lat + "&longitude=" + state.lon,
@@ -205,6 +231,12 @@
     $("wxFeels").innerHTML = "Feels like " + Math.round(c.apparent_temperature) + "&deg;  &middot;  H " +
       Math.round(d.daily.temperature_2m_max[0]) + "&deg; L " + Math.round(d.daily.temperature_2m_min[0]) + "&deg;";
 
+    $("svIcon").innerHTML = w[1];
+    $("svTemp").innerHTML = Math.round(c.temperature_2m);
+    $("svDesc").innerHTML = esc(w[0]);
+    $("svHL").innerHTML = "H " + Math.round(d.daily.temperature_2m_max[0]) + "&deg;  L " + Math.round(d.daily.temperature_2m_min[0]) +
+      "&deg;  &middot;  Feels like " + Math.round(c.apparent_temperature) + "&deg;";
+
     var sr = parseLocal(d.daily.sunrise[0]), ss = parseLocal(d.daily.sunset[0]);
     function hm(t) { return hour12(t.getHours()) + ":" + pad(t.getMinutes()); }
     $("wxStats").innerHTML =
@@ -245,14 +277,16 @@
     if (state.lat == null) { return; }
     getJSON("https://api.weather.gov/alerts/active?point=" + state.lat + "," + state.lon, function (d) {
       var f = d.features || [], box = $("alert");
-      if (!f.length) { box.className = "alert hidden"; return; }
+      if (!f.length) { box.className = "alert hidden"; $("svAlert").className = "sv-alert hidden"; return; }
       var order = { Extreme: 0, Severe: 1, Moderate: 2, Minor: 3, Unknown: 4 };
       f.sort(function (a, b) { return (order[a.properties.severity] || 4) - (order[b.properties.severity] || 4); });
       var p = f[0].properties;
       box.innerHTML = "&#9888; <b>" + esc(p.event) + "</b> &mdash; " + esc(p.headline || "") +
         (f.length > 1 ? "  (+" + (f.length - 1) + " more)" : "");
       box.className = "alert";
-    }, function () { $("alert").className = "alert hidden"; });
+      $("svAlert").innerHTML = "&#9888; " + esc(p.event);
+      $("svAlert").className = "sv-alert";
+    }, function () { $("alert").className = "alert hidden"; $("svAlert").className = "sv-alert hidden"; });
   }
 
   // -------------------------------------------------------------- radar
@@ -362,7 +396,16 @@
   setInterval(nextNewsPage, NEWS_PAGE_MS);
   setInterval(function () { store("place", null); locate(); }, REFRESH.locate);
   setTimeout(function () { window.location.reload(); }, REFRESH.reload);  // picks up site updates
-  $("loc").onclick = function (e) { e.stopPropagation(); askCity(); };
+  $("loc").onclick = function (e) {
+    e.stopPropagation();
+    if (Date.now() - (state.wokeAt || 0) < 800) { return; }
+    wake(); askCity();
+  };
+  // any touch counts as activity; a tap on the screensaver dismisses it
+  document.addEventListener("touchstart", wake, true);
+  document.addEventListener("mousedown", wake, true);
+  setInterval(drift, MIN);
+  wake();
   // Tap anywhere else to go full screen (hides Chrome's tabs and address bar).
   document.body.onclick = function () {
     var b = document.documentElement;

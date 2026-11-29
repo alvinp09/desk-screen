@@ -15,7 +15,9 @@ a Bible verse of the day (NLT) and tech news headlines.
 
 - Bible translation (`NLT`, or `KJV`/`WEB` from bible-api.com), news sources, verse list: `config.json`
 - Layout and colours: `site/style.css`
-- Refresh timings, radar zoom, news paging: top of `site/app.js`
+- Refresh timings, radar zoom, news paging, screensaver delay: top of `site/app.js`
+- Screensaver: after 10 minutes without a touch it shows just the clock and weather; tap to wake.
+  Add `?idle=5` to the address to use 5 minutes instead.
 
 The page code is ES5 with prefixed flexbox on purpose, so it runs in Android 4.4's browser.
 
