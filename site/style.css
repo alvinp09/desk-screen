@@ -1,0 +1,114 @@
+/* Desk Screen - built for a 1024x600 Android 4.4 tablet (old WebKit/Chromium).
+   No CSS variables, no grid: flexbox with -webkit- prefixes only. */
+* { box-sizing: border-box; -webkit-box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: #0a0f14; color: #c9d6df;
+  font-family: "Roboto", "Droid Sans", sans-serif; font-size: 14px;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+  padding: 8px 10px 4px;
+}
+.hidden { display: none !important; }
+h2 {
+  font-family: "Droid Sans Mono", monospace; font-size: 11px; font-weight: normal;
+  letter-spacing: 2px; color: #3fd0e0; margin-bottom: 6px;
+  border-bottom: 1px solid #16303a; padding-bottom: 4px;
+}
+.sub { color: #6b7f8c; font-size: 11px; letter-spacing: 0; }
+.tag {
+  font-family: "Droid Sans Mono", monospace; font-size: 10px; color: #0a0f14;
+  background: #3fd0e0; padding: 1px 4px; border-radius: 2px;
+}
+
+/* ---- top bar */
+.top {
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: space-between; justify-content: space-between;
+  padding: 0 4px 6px; border-bottom: 1px solid #16303a; margin-bottom: 8px;
+  -webkit-flex-shrink: 0; flex-shrink: 0;
+}
+.loc { width: 33%; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clock {
+  font-family: "Droid Sans Mono", monospace; font-size: 40px; color: #e8f4f8; line-height: 1;
+  text-align: center;
+}
+#ampm { font-size: 16px; color: #3fd0e0; margin-left: 4px; }
+.date { width: 33%; text-align: right; font-size: 15px; color: #8fa3b0; }
+
+/* ---- alert banner */
+.alert {
+  background: #5a1010; color: #ffd7d7; border: 1px solid #c03030; border-radius: 3px;
+  padding: 5px 8px; margin-bottom: 6px; font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  -webkit-flex-shrink: 0; flex-shrink: 0;
+}
+.alert b { color: #fff; }
+
+/* ---- layout */
+.grid {
+  -webkit-flex: 1; flex: 1; min-height: 0;
+  display: -webkit-flex; display: flex;
+}
+.panel {
+  background: #0e161d; border: 1px solid #16303a; border-radius: 4px;
+  padding: 8px 10px; overflow: hidden;
+}
+.wx { width: 34%; margin-right: 8px; }
+.col {
+  width: 31%; margin-right: 8px;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+}
+.news { -webkit-flex: 1; flex: 1; }
+
+/* ---- weather */
+.now { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.icon { font-size: 46px; width: 62px; text-align: center; line-height: 1; }
+.temp { font-size: 54px; color: #e8f4f8; line-height: 1; font-weight: 300; margin-right: 10px; }
+.temp sup { font-size: 18px; color: #6b7f8c; vertical-align: top; }
+.desc { font-size: 15px; color: #e8f4f8; }
+.stats {
+  display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  margin: 6px 0 4px; font-size: 12px; color: #8fa3b0;
+}
+.stats span { width: 50%; padding: 1px 0; }
+.stats b { color: #c9d6df; font-weight: normal; }
+.hours, .days { display: -webkit-flex; display: flex; border-top: 1px solid #16303a; padding-top: 5px; margin-top: 5px; }
+.hours div, .days div { -webkit-flex: 1; flex: 1; text-align: center; font-size: 11px; color: #8fa3b0; }
+.hours i, .days i { display: block; font-style: normal; font-size: 18px; line-height: 1.3; }
+.hours b, .days b { display: block; color: #e8f4f8; font-weight: normal; font-size: 13px; }
+.days .lo { color: #6b7f8c; }
+.rain { color: #4aa3ff; font-size: 10px; }
+
+/* ---- radar */
+.radar { -webkit-flex: 1; flex: 1; margin-bottom: 8px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.map { position: relative; overflow: hidden; -webkit-flex: 1; flex: 1; background: #111; border-radius: 3px; }
+.map img { position: absolute; width: 256px; height: 256px; }
+.map img.rad { opacity: 0.75; }
+.map img.lbl { z-index: 40; }
+.attr { position: absolute; right: 3px; bottom: 2px; font-size: 9px; color: #6b7f8c; z-index: 60; }
+.dot {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: #3fd0e0; border: 2px solid #0a0f14; z-index: 50;
+}
+
+/* ---- verse */
+.verse { -webkit-flex-shrink: 0; flex-shrink: 0; }
+blockquote { font-family: Georgia, "Droid Serif", serif; font-size: 14px; line-height: 1.45; color: #e8f4f8; }
+.ref { text-align: right; color: #3fd0e0; font-size: 12px; margin-top: 5px; }
+
+/* ---- news */
+.news ol { list-style: none; }
+.news li { padding: 6px 0; border-bottom: 1px solid #12232b; }
+.news li:last-child { border-bottom: 0; }
+.news .t { font-size: 14px; line-height: 1.3; color: #e8f4f8; }
+.news .m { font-size: 11px; color: #6b7f8c; margin-top: 2px; }
+.news .m b { color: #3fd0e0; font-weight: normal; }
+
+.foot {
+  -webkit-flex-shrink: 0; flex-shrink: 0;
+  font-family: "Droid Sans Mono", monospace; font-size: 10px; color: #3c4c57; padding-top: 3px;
+  white-space: nowrap; overflow: hidden;
+}

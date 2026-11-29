@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk Screen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0f14">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="alert" class="alert hidden"></div>
+
+<header class="top">
+  <div class="loc" id="loc" title="Tap to set location">
+    <span class="tag">LOC</span> <span id="locName">Locating&hellip;</span>
+  </div>
+  <div class="clock"><span id="time">--:--</span><span id="ampm"></span></div>
+  <div class="date" id="date"></div>
+</header>
+
+<main class="grid">
+  <section class="panel wx">
+    <h2>WEATHER</h2>
+    <div class="now">
+      <div class="icon" id="wxIcon"></div>
+      <div class="temp"><span id="wxTemp">--</span><sup>&deg;F</sup></div>
+      <div class="desc">
+        <div id="wxDesc">&nbsp;</div>
+        <div class="sub" id="wxFeels"></div>
+      </div>
+    </div>
+    <div class="stats" id="wxStats"></div>
+    <div class="hours" id="wxHours"></div>
+    <div class="days" id="wxDays"></div>
+  </section>
+
+  <section class="col">
+    <section class="panel radar">
+      <h2>RADAR <span class="sub" id="radarTime"></span></h2>
+      <div class="map" id="map"><div class="dot"></div></div>
+    </section>
+    <section class="panel verse">
+      <h2>VERSE OF THE DAY <span class="sub">KJV</span></h2>
+      <blockquote id="verseText">&nbsp;</blockquote>
+      <div class="ref" id="verseRef"></div>
+    </section>
+  </section>
+
+  <section class="panel news">
+    <h2>TECH NEWS <span class="sub" id="newsPage"></span></h2>
+    <ol id="newsList"></ol>
+  </section>
+</main>
+
+<footer class="foot" id="status"></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

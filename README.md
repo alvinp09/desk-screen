@@ -1,0 +1,26 @@
+# Desk Screen
+
+A full-screen dashboard for an old Android tablet: clock, weather, radar, severe-weather alerts,
+a KJV verse of the day and tech news headlines.
+
+- **Live page:** https://alvinp09.github.io/desk-screen/
+- **Location** comes from the tablet itself (GPS/Wi-Fi, then IP as a fallback) and never leaves the
+  browser except to look up the weather. Tap the location name to pin a city instead; that choice is
+  saved only on the tablet.
+- **Weather:** Open-Meteo · **Alerts:** National Weather Service (US) · **Radar:** RainViewer on an Esri basemap
+- **Verse and news** are fetched every 30 minutes by the GitHub Action in
+  `.github/workflows/update.yml` and published with GitHub Pages.
+
+## Changing things
+
+- News sources, verse list: `config.json`
+- Layout and colours: `site/style.css`
+- Refresh timings, radar zoom, news paging: top of `site/app.js`
+
+The page code is ES5 with prefixed flexbox on purpose, so it runs in Android 4.4's browser.
+
+## Tablet setup (Android 4.4)
+
+Android 4.4 doesn't trust the Let's Encrypt root that GitHub Pages and the weather APIs use.
+Install `tablet/isrg-root-x1.crt` (and `isrg-root-x2.crt`) under
+Settings → Security → Install from device storage.

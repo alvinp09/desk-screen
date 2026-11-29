@@ -1,0 +1,40 @@
+{
+  "news": {
+    "per_source": 6,
+    "total": 18,
+    "sources": [
+      {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index"},
+      {"name": "The Verge", "url": "https://www.theverge.com/rss/index.xml"},
+      {"name": "Hacker News", "url": "https://hnrss.org/frontpage?count=10"},
+      {"name": "TechCrunch", "url": "https://techcrunch.com/feed/"},
+      {"name": "9to5Linux", "url": "https://9to5linux.com/feed"}
+    ]
+  },
+  "verses": [
+    "John 3:16", "Psalm 23:1", "Proverbs 3:5-6", "Isaiah 40:31", "Philippians 4:13",
+    "Romans 8:28", "Jeremiah 29:11", "Joshua 1:9", "Psalm 46:1", "Matthew 11:28",
+    "2 Timothy 1:7", "Psalm 119:105", "Romans 12:2", "Hebrews 11:1", "Galatians 5:22-23",
+    "Psalm 27:1", "Isaiah 41:10", "Matthew 6:33", "1 Corinthians 13:4", "Psalm 37:4",
+    "John 14:6", "Romans 5:8", "Ephesians 2:8-9", "Psalm 91:1", "Proverbs 16:3",
+    "Lamentations 3:22-23", "John 16:33", "Psalm 121:1-2", "Micah 6:8", "Colossians 3:23",
+    "James 1:5", "1 Peter 5:7", "Psalm 34:8", "Hebrews 13:8", "Deuteronomy 31:6",
+    "Psalm 51:10", "Matthew 5:16", "Romans 15:13", "2 Corinthians 5:17", "Psalm 118:24",
+    "Isaiah 26:3", "John 8:12", "Proverbs 18:10", "Psalm 16:8", "Romans 10:9",
+    "1 John 4:19", "Psalm 139:14", "Nahum 1:7", "Matthew 28:20", "Psalm 55:22",
+    "John 15:5", "Philippians 4:6-7", "Psalm 19:14", "Isaiah 9:6", "Romans 8:38-39",
+    "Hebrews 12:1", "Psalm 103:2", "Proverbs 4:23", "1 Thessalonians 5:16-18", "Psalm 30:5",
+    "John 11:25", "Ephesians 6:10", "Psalm 62:1", "Zephaniah 3:17", "Matthew 7:7",
+    "Psalm 145:18", "2 Corinthians 12:9", "Isaiah 43:2", "Psalm 4:8", "John 10:10",
+    "Romans 12:12", "Proverbs 22:6", "Psalm 32:8", "1 John 1:9", "Exodus 14:14",
+    "Psalm 73:26", "James 4:8", "Galatians 6:9", "Psalm 100:4", "Matthew 5:9",
+    "Psalm 18:2", "Isaiah 53:5", "John 1:1", "Hebrews 4:16", "Psalm 147:3",
+    "Proverbs 15:1", "1 Corinthians 10:13", "Psalm 56:3", "Romans 6:23", "Colossians 3:2",
+    "Psalm 90:12", "John 13:34", "2 Chronicles 7:14", "Psalm 133:1", "Matthew 22:37",
+    "Isaiah 55:8", "Psalm 28:7", "Ephesians 4:32", "Psalm 37:5", "John 14:27",
+    "Proverbs 27:17", "Psalm 9:1", "Romans 8:31", "James 1:17", "Psalm 125:1",
+    "Matthew 19:26", "1 Corinthians 16:14", "Psalm 31:24", "Isaiah 12:2", "John 6:35",
+    "Psalm 84:11", "Hebrews 10:23", "Psalm 150:6", "Philippians 1:6", "Psalm 116:1",
+    "Proverbs 11:25", "Matthew 6:34", "Psalm 40:1", "1 Peter 2:9", "Psalm 63:1",
+    "Ecclesiastes 3:1", "Psalm 86:5", "John 4:24", "Romans 1:16", "Psalm 113:3"
+  ]
+}
