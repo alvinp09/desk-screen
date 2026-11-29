@@ -191,7 +191,11 @@
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=6";
     getJSON(url, function (d) { note("weather", null); store("wx", d); renderWeather(d); },
-      function (e) { note("weather", e); var c = store("wx"); if (c) { renderWeather(c); } });
+      function (e) {
+        note("weather", e + ", retrying");
+        var c = store("wx"); if (c) { renderWeather(c); }
+        if (!state.wxRetry) { state.wxRetry = setTimeout(function () { state.wxRetry = null; loadWeather(); }, MIN); }
+      });
   }
   function renderWeather(d) {
     var c = d.current, w = wmo(c.weather_code, c.is_day);
