@@ -140,6 +140,7 @@
       state.source = cached.source;
       state.lat = cached.lat; state.lon = cached.lon;
       showName(cached.name);
+      if (!cached.name) { reverseName(); }
       refreshAll();
       return;
     }
