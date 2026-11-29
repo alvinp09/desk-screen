@@ -27,7 +27,7 @@ jobs:
           LIVE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python3 scripts/update.py
       - name: Cache-bust scripts and styles
-        run: sed -i "s/app\.js\"/app.js?v=${GITHUB_SHA::8}\"/; s/style\.css\"/style.css?v=${GITHUB_SHA::8}\"/" site/index.html
+        run: sed -i -E "s/(app|sprites)\.js\"/\1.js?v=${GITHUB_SHA::8}\"/g; s/style\.css\"/style.css?v=${GITHUB_SHA::8}\"/" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

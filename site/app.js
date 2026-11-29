@@ -6,7 +6,7 @@
   var MIN = 60 * 1000;
   var REFRESH = { weather: 15 * MIN, alerts: 10 * MIN, radar: 10 * MIN, data: 30 * MIN, locate: 6 * 60 * MIN, reload: 6 * 60 * MIN };
   var RADAR_ZOOM = 7;
-  var NEWS_PER_PAGE = 7;
+  var NEWS_PER_PAGE = 6;
   var NEWS_PAGE_MS = 20 * 1000;
   // screensaver after this long without a touch; override with ?idle=<minutes> in the address
   var IDLE_MS = (parseFloat((/[?&]idle=([\d.]+)/.exec(location.search) || [])[1]) || 10) * MIN;
@@ -71,31 +71,46 @@
     return new Date(+p[0], +p[1] - 1, +p[2], +(p[3] || 0), +(p[4] || 0));
   }
 
-  // WMO weather codes -> label + Unicode 6 symbol (Android 4.4 font safe)
+  // WMO weather codes -> label + pixel icon name (see sprites.js)
   function wmo(code, isDay) {
-    var sun = isDay === 0 ? "🌙" : "☀";
+    var night = isDay === 0;
+    var clear = night ? "moon" : "sun", partly = night ? "cloud" : "partly";
     var t = {
-      0: ["Clear", sun], 1: ["Mostly clear", sun], 2: ["Partly cloudy", "⛅"], 3: ["Overcast", "☁"],
-      45: ["Fog", "🌁"], 48: ["Freezing fog", "🌁"],
-      51: ["Light drizzle", "☔"], 53: ["Drizzle", "☔"], 55: ["Heavy drizzle", "☔"],
-      56: ["Freezing drizzle", "☔"], 57: ["Freezing drizzle", "☔"],
-      61: ["Light rain", "☔"], 63: ["Rain", "☔"], 65: ["Heavy rain", "☔"],
-      66: ["Freezing rain", "☔"], 67: ["Freezing rain", "☔"],
-      71: ["Light snow", "❄"], 73: ["Snow", "❄"], 75: ["Heavy snow", "❄"], 77: ["Snow grains", "❄"],
-      80: ["Light showers", "☔"], 81: ["Showers", "☔"], 82: ["Heavy showers", "☔"],
-      85: ["Snow showers", "❄"], 86: ["Snow showers", "❄"],
-      95: ["Thunderstorm", "⚡"], 96: ["T-storm, hail", "⚡"], 99: ["T-storm, hail", "⚡"]
+      0: ["Clear", clear], 1: ["Mostly clear", clear], 2: ["Partly cloudy", partly], 3: ["Overcast", "cloud"],
+      45: ["Fog", "fog"], 48: ["Freezing fog", "fog"],
+      51: ["Light drizzle", "rain"], 53: ["Drizzle", "rain"], 55: ["Heavy drizzle", "rain"],
+      56: ["Freezing drizzle", "rain"], 57: ["Freezing drizzle", "rain"],
+      61: ["Light rain", "rain"], 63: ["Rain", "rain"], 65: ["Heavy rain", "rain"],
+      66: ["Freezing rain", "rain"], 67: ["Freezing rain", "rain"],
+      71: ["Light snow", "snow"], 73: ["Snow", "snow"], 75: ["Heavy snow", "snow"], 77: ["Snow grains", "snow"],
+      80: ["Light showers", "rain"], 81: ["Showers", "rain"], 82: ["Heavy showers", "rain"],
+      85: ["Snow showers", "snow"], 86: ["Snow showers", "snow"],
+      95: ["Thunderstorm", "storm"], 96: ["T-storm, hail", "storm"], 99: ["T-storm, hail", "storm"]
     };
-    return t[code] || ["--", "☁"];
+    return t[code] || ["--", "cloud"];
+  }
+
+  // JRPG-style text box: types the buddy's line out a letter at a time
+  var typing = null;
+  function typeSay(text) {
+    clearInterval(typing);
+    var el = $("buddySay"), n = 0;
+    $("buddyMore").className = "more blink hidden";
+    typing = setInterval(function () {
+      n++;
+      el.innerHTML = esc(text.slice(0, n));
+      if (n >= text.length) { clearInterval(typing); $("buddyMore").className = "more blink"; }
+    }, 45);
   }
 
   // ------------------------------------------------------------- clock
   function tick() {
     var d = new Date();
-    $("time").innerHTML = hour12(d.getHours()) + ":" + pad(d.getMinutes());
+    // the colon blinks like an old digital clock
+    $("time").innerHTML = hour12(d.getHours()) + (d.getSeconds() % 2 ? "&nbsp;" : ":") + pad(d.getMinutes());
     $("ampm").innerHTML = d.getHours() < 12 ? "AM" : "PM";
     $("date").innerHTML = DAYS_LONG[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
-    $("svTime").innerHTML = $("time").innerHTML;
+    $("svTime").innerHTML = hour12(d.getHours()) + ":" + pad(d.getMinutes());
     $("svAmpm").innerHTML = $("ampm").innerHTML;
     $("svDate").innerHTML = $("date").innerHTML;
   }
@@ -225,13 +240,13 @@
   }
   function renderWeather(d) {
     var c = d.current, w = wmo(c.weather_code, c.is_day);
-    $("wxIcon").innerHTML = w[1];
+    $("wxIcon").innerHTML = Sprites.icon(w[1], 4);
     $("wxTemp").innerHTML = Math.round(c.temperature_2m);
     $("wxDesc").innerHTML = esc(w[0]);
     $("wxFeels").innerHTML = "Feels like " + Math.round(c.apparent_temperature) + "&deg;  &middot;  H " +
       Math.round(d.daily.temperature_2m_max[0]) + "&deg; L " + Math.round(d.daily.temperature_2m_min[0]) + "&deg;";
 
-    $("svIcon").innerHTML = w[1];
+    $("svIcon").innerHTML = Sprites.icon(w[1], 6);
     $("svTemp").innerHTML = Math.round(c.temperature_2m);
     $("svDesc").innerHTML = esc(w[0]);
     $("svHL").innerHTML = "H " + Math.round(d.daily.temperature_2m_max[0]) + "&deg;  L " + Math.round(d.daily.temperature_2m_min[0]) +
@@ -255,7 +270,7 @@
       if (shown > 0 && t.getHours() % 2) { continue; }
       var hw = wmo(h.weather_code[i], h.is_day[i]);
       html += "<div>" + (shown === 0 ? "Now" : hour12(t.getHours()) + (t.getHours() < 12 ? "a" : "p")) +
-        "<i>" + hw[1] + "</i><b>" + Math.round(h.temperature_2m[i]) + "&deg;</b>" +
+        Sprites.icon(hw[1], 2) + "<b>" + Math.round(h.temperature_2m[i]) + "&deg;</b>" +
         '<span class="rain">' + (h.precipitation_probability[i] || 0) + "%</span></div>";
       shown++;
     }
@@ -264,11 +279,16 @@
     var dl = d.daily; html = "";
     for (var j = 1; j < dl.time.length; j++) {
       var dd = parseLocal(dl.time[j]), dw = wmo(dl.weather_code[j], 1);
-      html += "<div>" + DAYS[dd.getDay()] + "<i>" + dw[1] + "</i><b>" + Math.round(dl.temperature_2m_max[j]) +
+      html += "<div>" + DAYS[dd.getDay()] + Sprites.icon(dw[1], 2) + "<b>" + Math.round(dl.temperature_2m_max[j]) +
         '&deg; <span class="lo">' + Math.round(dl.temperature_2m_min[j]) + "&deg;</span></b>" +
         '<span class="rain">' + (dl.precipitation_probability_max[j] || 0) + "%</span></div>";
     }
     $("wxDays").innerHTML = html;
+
+    // the weather buddy dresses for the current conditions
+    var line = Sprites.setWeather({ code: c.weather_code, temp: c.temperature_2m, isDay: c.is_day,
+      wind: c.wind_speed_10m, gust: c.wind_gusts_10m });
+    if (line !== state.buddyLine) { state.buddyLine = line; typeSay(line); }
   }
 
   // ------------------------------------------------------------- alerts
@@ -306,6 +326,7 @@
     }, function (e) { note("radar", e); drawMap(null); });
   }
   function drawMap(host) {
+    state.radarHost = host;
     var map = $("map"), W = map.clientWidth, H = map.clientHeight;
     var t = tileXY(state.lat, state.lon, RADAR_ZOOM);
     var cx = Math.floor(t.x), cy = Math.floor(t.y);
@@ -314,10 +335,9 @@
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {
         var x = cx + dx, y = cy + dy, l = offX + dx * 256, tp = offY + dy * 256;
-        if (l > W || tp > H || l < -256 || tp < -256) { continue; }
         var pos = ' style="left:' + Math.round(l) + "px;top:" + Math.round(tp) + 'px"';
         var zyx = "/MapServer/tile/" + RADAR_ZOOM + "/" + y + "/" + x;
-        html += '<img src="' + ESRI + "World_Dark_Gray_Base" + zyx + '"' + pos + ">";
+        html += '<img class="base" src="' + ESRI + "World_Dark_Gray_Base" + zyx + '"' + pos + ">";
         for (var f = 0; host && f < state.frames.length; f++) {
           html += '<img class="rad rf' + f + '"' + pos.replace('"', '"display:none;') + ' src="' + host + state.frames[f].path +
             "/256/" + RADAR_ZOOM + "/" + x + "/" + y + '/2/1_1.png">';
@@ -391,6 +411,11 @@
     }
   }
 
+  Sprites.mount($("buddy"), 4);
+  // the map is sized from the layout, which shifts once the pixel fonts load
+  function recenterMap() { if (state.lat != null && state.radarHost !== undefined) { drawMap(state.radarHost); } }
+  window.addEventListener("resize", recenterMap);
+  setTimeout(recenterMap, 4000);
   tick(); setInterval(tick, 1000);
   loadData(); setInterval(loadData, REFRESH.data);
   setInterval(nextNewsPage, NEWS_PAGE_MS);

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a0f14">
+<meta name="theme-color" content="#0f380f">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -22,22 +22,29 @@
 </header>
 
 <main class="grid">
-  <section class="panel wx">
-    <h2>WEATHER</h2>
-    <div class="now">
-      <div class="icon" id="wxIcon"></div>
-      <div class="temp"><span id="wxTemp">--</span><sup>&deg;F</sup></div>
-      <div class="desc">
-        <div id="wxDesc">&nbsp;</div>
-        <div class="sub" id="wxFeels"></div>
+  <section class="col left">
+    <section class="panel wx">
+      <h2>WEATHER</h2>
+      <div class="now">
+        <div class="icon" id="wxIcon"></div>
+        <div class="temp"><span id="wxTemp">--</span><sup>&deg;F</sup></div>
+        <div class="desc">
+          <div id="wxDesc">&nbsp;</div>
+          <div class="sub" id="wxFeels"></div>
+        </div>
       </div>
-    </div>
-    <div class="stats" id="wxStats"></div>
-    <div class="hours" id="wxHours"></div>
-    <div class="days" id="wxDays"></div>
+      <div class="stats" id="wxStats"></div>
+      <div class="hours" id="wxHours"></div>
+      <div class="days" id="wxDays"></div>
+    </section>
+    <section class="panel buddy">
+      <h2>BUDDY</h2>
+      <canvas id="buddy" width="120" height="120"></canvas>
+      <div class="say"><span id="buddySay"></span><span class="more blink hidden" id="buddyMore">&#9660;</span></div>
+    </section>
   </section>
 
-  <section class="col">
+  <section class="col mid">
     <section class="panel radar">
       <h2>RADAR <span class="sub" id="radarTime"></span></h2>
       <div class="map" id="map"><div class="dot"></div></div>
@@ -45,7 +52,7 @@
     <section class="panel verse">
       <h2>VERSE OF THE DAY <span class="sub" id="verseTr"></span></h2>
       <blockquote id="verseText">&nbsp;</blockquote>
-      <div class="ref" id="verseRef"></div>
+      <div class="ref"><span id="verseRef"></span><span class="blink">&#9660;</span></div>
     </section>
   </section>
 
@@ -72,6 +79,7 @@
   </div>
 </div>
 
+<script src="sprites.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
