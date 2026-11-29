@@ -117,8 +117,20 @@
         var n = d.city || d.locality || "";
         var r = d.countryCode === "US" ? (d.principalSubdivisionCode || "").replace("US-", "") : d.countryName;
         n = n ? n + (r ? ", " + r : "") : r;
-        if (n) { showName(n); var p = store("place"); if (p) { p.name = n; store("place", p); } }
-      }, function () {});
+        if (n) { saveName(n); } else { nwsName(); }
+      }, nwsName);
+  }
+  // Fallback for browsers that can't reach BigDataCloud (Android 4.4 lacks its root CA):
+  // the National Weather Service names the nearest town (US only).
+  function nwsName() {
+    getJSON("https://api.weather.gov/points/" + state.lat + "," + state.lon, function (d) {
+      var p = d.properties && d.properties.relativeLocation && d.properties.relativeLocation.properties;
+      if (p && p.city) { saveName(p.city + ", " + p.state); }
+    }, function () {});
+  }
+  function saveName(n) {
+    showName(n);
+    var p = store("place"); if (p) { p.name = n; store("place", p); }
   }
   function locate() {
     var manual = store("manual");
@@ -345,6 +357,15 @@
   setInterval(nextNewsPage, NEWS_PAGE_MS);
   setInterval(function () { store("place", null); locate(); }, REFRESH.locate);
   setTimeout(function () { window.location.reload(); }, REFRESH.reload);  // picks up site updates
-  $("loc").onclick = askCity;
+  $("loc").onclick = function (e) { e.stopPropagation(); askCity(); };
+  // Tap anywhere else to go full screen (hides Chrome's tabs and address bar).
+  document.body.onclick = function () {
+    var b = document.documentElement;
+    var full = document.fullscreenElement || document.webkitFullscreenElement || document.webkitIsFullScreen;
+    if (full) { return; }
+    if (b.requestFullscreen) { b.requestFullscreen(); }
+    else if (b.webkitRequestFullscreen) { b.webkitRequestFullscreen(); }
+    else if (b.webkitRequestFullScreen) { b.webkitRequestFullScreen(); }
+  };
   locate();
 })();
