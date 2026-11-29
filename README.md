@@ -1,7 +1,7 @@
 # Desk Screen
 
 A full-screen dashboard for an old Android tablet: clock, weather, radar, severe-weather alerts,
-a Bible verse of the day (NLT) and tech news headlines, styled like a 90s handheld JRPG with a
+a Bible verse of the day (NLT) and tech news headlines, styled like a 90s 16-bit JRPG menu with a
 pixel-art weather buddy that dresses for the weather.
 
 - **Live page:** https://alvinp09.github.io/desk-screen/

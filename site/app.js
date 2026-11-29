@@ -342,7 +342,7 @@
           html += '<img class="rad rf' + f + '"' + pos.replace('"', '"display:none;') + ' src="' + host + state.frames[f].path +
             "/256/" + RADAR_ZOOM + "/" + x + "/" + y + '/2/1_1.png">';
         }
-        labels += '<img class="lbl" src="' + ESRI + "World_Light_Gray_Reference" + zyx + '"' + pos + ">";
+        labels += '<img class="lbl" src="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places' + zyx + '"' + pos + ">";
       }
     }
     map.innerHTML = html + labels + '<div class="attr">Esri, RainViewer</div>';
