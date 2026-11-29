@@ -342,7 +342,7 @@
           html += '<img class="rad rf' + f + '"' + pos.replace('"', '"display:none;') + ' src="' + host + state.frames[f].path +
             "/256/" + RADAR_ZOOM + "/" + x + "/" + y + '/2/1_1.png">';
         }
-        labels += '<img class="lbl" src="' + ESRI + "World_Dark_Gray_Reference" + zyx + '"' + pos + ">";
+        labels += '<img class="lbl" src="' + ESRI + "World_Light_Gray_Reference" + zyx + '"' + pos + ">";
       }
     }
     map.innerHTML = html + labels + '<div class="attr">Esri, RainViewer</div>';
@@ -411,7 +411,7 @@
     }
   }
 
-  Sprites.mount($("buddy"), 4);
+  Sprites.mount($("buddy"), 3);
   // the map is sized from the layout, which shifts once the pixel fonts load
   function recenterMap() { if (state.lat != null && state.radarHost !== undefined) { drawMap(state.radarHost); } }
   window.addEventListener("resize", recenterMap);
