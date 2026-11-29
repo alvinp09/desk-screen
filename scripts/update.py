@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the daily KJV verse and tech news headlines into site/data/.
+"""Fetch the daily Bible verse and tech news headlines into site/data/.
 
 Runs in GitHub Actions on a schedule. Standard library only.
 If a source fails, the last published copy from the live site is reused so
@@ -7,8 +7,10 @@ the screen never goes blank.
 """
 import datetime as dt
 import email.utils
+import html as htmlmod
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -41,14 +43,44 @@ def live_copy(name):
 
 # ---------------------------------------------------------------- verse
 
-def verse_for(ref):
-    url = "https://bible-api.com/%s?translation=kjv" % urllib.parse.quote(ref)
+def _clean_nlt(html):
+    """Plain text from the NLT API's HTML, without verse numbers, headings or footnotes."""
+    body = html.split('id="bibletext"', 1)[-1].split('>', 1)[-1]
+    body = re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", " ", body, flags=re.S)
+    body = re.sub(r'<a class="a-tn".*?</a>', "", body, flags=re.S)
+    # footnotes: <span class="tn"><span class="tn-ref">..</span> Or <em>..</em></span>
+    body = re.sub(r'<span class="tn">(?:<span[^>]*>.*?</span>|.)*?</span>', "", body, flags=re.S)
+    body = re.sub(r'<p class="psa-title">.*?</p>', " ", body, flags=re.S)
+    body = re.sub(r'<span class="vn">.*?</span>', "", body, flags=re.S)
+    # small-caps "Lord" is LORD (the divine name)
+    body = re.sub(r'<span class="sc">(.*?)</span>', lambda m: m.group(1).upper(), body, flags=re.S)
+    body = re.sub(r"<[^>]+>", " ", body)
+    text = " ".join(htmlmod.unescape(body).split())
+    text = re.sub(r"\s+([,.;:!?\u2019\u201d])", r"\1", text)
+    # a verse cut from the middle of a speech can leave one unmatched quote mark
+    if text.count("\u201c") > text.count("\u201d") and text.startswith("\u201c"):
+        text = text[1:]
+    if text.count("\u201d") > text.count("\u201c") and text.endswith("\u201d"):
+        text = text[:-1]
+    return text
+
+
+def verse_for(ref, translation):
+    if translation == "NLT":
+        key = os.environ.get("NLT_API_KEY") or "TEST"
+        url = "https://api.nlt.to/api/passages?version=NLT&key=%s&ref=%s" % (
+            urllib.parse.quote(key), urllib.parse.quote(ref))
+        text = _clean_nlt(get(url).decode("utf-8"))
+        if not text:
+            raise ValueError("empty NLT passage")
+        return {"ref": ref, "text": text}
+    url = "https://bible-api.com/%s?translation=%s" % (urllib.parse.quote(ref), translation.lower())
     d = json.loads(get(url))
     text = " ".join(v["text"].strip() for v in d["verses"])
     return {"ref": d["reference"], "text": " ".join(text.split())}
 
 
-def build_verses(refs):
+def build_verses(refs, translation):
     today = dt.datetime.now(dt.timezone.utc).date()
     old = (live_copy("verse.json") or {}).get("days", {})
     days = {}
@@ -58,12 +90,12 @@ def build_verses(refs):
         key = day.isoformat()
         ref = refs[day.toordinal() % len(refs)]
         try:
-            days[key] = verse_for(ref)
+            days[key] = verse_for(ref, translation)
         except Exception as e:  # noqa: BLE001
             print("  verse %s (%s) failed: %s" % (key, ref, e))
             if key in old:
                 days[key] = old[key]
-    return {"translation": "KJV", "days": days}
+    return {"translation": translation, "days": days}
 
 
 # ----------------------------------------------------------------- news
@@ -135,7 +167,7 @@ def main():
     os.makedirs(DATA, exist_ok=True)
 
     print("verse:")
-    verses = build_verses(cfg["verses"])
+    verses = build_verses(cfg["verses"], cfg.get("translation", "KJV"))
     print("news:")
     news = build_news(cfg["news"]["sources"], cfg["news"]["per_source"], cfg["news"]["total"])
 

@@ -305,7 +305,8 @@
       note("verse", null);
       var v = d.days[ymd(new Date())];
       if (!v) { var k = Object.keys(d.days).sort(); v = d.days[k[k.length - 1]]; }
-      if (v) { $("verseText").innerHTML = esc(v.text); $("verseRef").innerHTML = "&mdash; " + esc(v.ref); }
+      if (v) { $("verseText").innerHTML = esc(v.text); $("verseRef").innerHTML = "&mdash; " + esc(v.ref) + " (" + esc(d.translation) + ")"; }
+      $("verseTr").innerHTML = esc(d.translation || "");
     }, function (e) { note("verse", e); });
     getJSON("data/news.json?t=" + Date.now(), function (d) {
       note("news", null);
