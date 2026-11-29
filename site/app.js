@@ -243,7 +243,7 @@
     $("wxIcon").innerHTML = Sprites.icon(w[1], 4);
     $("wxTemp").innerHTML = Math.round(c.temperature_2m);
     $("wxDesc").innerHTML = esc(w[0]);
-    $("wxFeels").innerHTML = "Feels like " + Math.round(c.apparent_temperature) + "&deg;  &middot;  H " +
+    $("wxFeels").innerHTML = "Feels " + Math.round(c.apparent_temperature) + "&deg; &middot; H " +
       Math.round(d.daily.temperature_2m_max[0]) + "&deg; L " + Math.round(d.daily.temperature_2m_min[0]) + "&deg;";
 
     $("svIcon").innerHTML = Sprites.icon(w[1], 6);
